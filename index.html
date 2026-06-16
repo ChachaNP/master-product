@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รายการสินค้า (Master Product)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>รายการสินค้า (Master Product)</h1>
+
+  <!-- แถบเครื่องมือ: ช่องค้นหา (ซ้าย) + ปุ่มเพิ่มสินค้า (ขวา) -->
+  <div class="toolbar">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="พิมพ์ชื่อสินค้า...">
+      <button id="searchBtn">ค้นหา</button>
+    </div>
+    <a href="add-product.html" class="btn-add">+ เพิ่มสินค้า</a>
+  </div>
+
+  <table id="productTable">
+    <thead>
+      <tr>
+        <th>ชื่อสินค้า</th>
+        <th>ขั้นต่ำ</th>
+        <th>รถขนส่ง</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- แถวข้อมูลถูกสร้างด้วย JavaScript (script.js) จากข้อมูลใน localStorage -->
+    </tbody>
+  </table>
+
+  <!-- โหลด data.js ก่อน เพราะ script.js ต้องใช้ getProducts() จากไฟล์นี้ -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

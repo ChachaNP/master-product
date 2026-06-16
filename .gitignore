@@ -1,0 +1,9 @@
+# ไฟล์ขยะของระบบปฏิบัติการ
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# ไฟล์การตั้งค่าของ editor
+.vscode/
+.idea/

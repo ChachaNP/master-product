@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เพิ่มสินค้า</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>เพิ่มสินค้าใหม่</h1>
+
+  <!-- ฟอร์มกรอกข้อมูลสินค้า -->
+  <form id="addForm" class="add-form">
+    <label>ชื่อสินค้า
+      <input type="text" id="name" placeholder="เช่น ไวน์แดง Pinot Noir" required>
+    </label>
+
+    <label>ขั้นต่ำ
+      <input type="text" id="min" placeholder="เช่น 50 ลัง" required>
+    </label>
+
+    <label>รถขนส่ง
+      <select id="transport" required>
+        <option value="">-- เลือกรถขนส่ง --</option>
+        <option>รถห้องเย็น 4 ล้อ</option>
+        <option>รถตู้ทึบ 4 ล้อ</option>
+        <option>รถ 6 ล้อ</option>
+      </select>
+    </label>
+
+    <div class="form-actions">
+      <button type="submit">บันทึก</button>
+      <a href="index.html" class="btn-secondary">กลับหน้ารายการ</a>
+    </div>
+  </form>
+
+  <script src="data.js"></script>
+  <script src="add.js"></script>
+</body>
+</html>

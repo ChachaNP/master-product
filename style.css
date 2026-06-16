@@ -1,0 +1,197 @@
+/* ========================================
+   พื้นหลังและตัวอักษรของทั้งหน้า
+   ======================================== */
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif; /* แบบอักษร */
+  background-color: #f4f6f9;                    /* สีพื้นหลังเทาอ่อน */
+  color: #333;                                  /* สีตัวอักษรเทาเข้ม */
+  padding: 30px;                                /* เว้นขอบรอบเนื้อหา */
+}
+
+/* ========================================
+   หัวข้อใหญ่
+   ======================================== */
+h1 {
+  color: #2c3e50;            /* สีน้ำเงินเข้ม */
+  text-align: center;        /* จัดกึ่งกลาง */
+  margin-bottom: 25px;       /* เว้นระยะด้านล่าง */
+}
+
+/* ========================================
+   แถบเครื่องมือ (ค้นหา + ปุ่มเพิ่มสินค้า)
+   ======================================== */
+.toolbar {
+  display: flex;                  /* ค้นหากับปุ่มอยู่บรรทัดเดียวกัน */
+  justify-content: space-between; /* ดันให้แยกซ้าย-ขวา */
+  align-items: center;
+  flex-wrap: wrap;                /* จอแคบให้ตกบรรทัดได้ */
+  gap: 12px;
+  max-width: 800px;               /* กว้างเท่าตาราง */
+  margin: 0 auto 20px;            /* จัดกึ่งกลาง + เว้นล่าง */
+}
+
+.search-box {
+  display: flex;             /* วางช่องพิมพ์กับปุ่มเรียงแนวนอน */
+  gap: 8px;                  /* เว้นช่องว่างระหว่างช่องพิมพ์กับปุ่ม */
+}
+
+/* ปุ่ม/ลิงก์ "เพิ่มสินค้า" (สีเขียว) */
+.btn-add {
+  display: inline-block;
+  padding: 10px 18px;
+  background-color: #27ae60;
+  color: #fff;
+  text-decoration: none;     /* เอาขีดเส้นใต้ของลิงก์ออก */
+  border-radius: 6px;
+  font-size: 15px;
+  white-space: nowrap;       /* ไม่ให้ข้อความในปุ่มตกบรรทัด */
+}
+
+.btn-add:hover {
+  background-color: #219150;
+}
+
+#searchInput {
+  width: 100%;
+  max-width: 320px;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;             /* เอากรอบฟ้าตอนคลิกออก */
+}
+
+#searchInput:focus {
+  border-color: #3498db;     /* ตอนคลิกเข้าไปพิมพ์ ขอบเปลี่ยนเป็นฟ้า */
+}
+
+#searchBtn {
+  padding: 10px 20px;
+  font-size: 15px;
+  color: #fff;
+  background-color: #3498db;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;           /* เมาส์เปลี่ยนเป็นรูปมือเวลาชี้ */
+}
+
+#searchBtn:hover {
+  background-color: #2980b9; /* ชี้ปุ่มแล้วสีเข้มขึ้น */
+}
+
+/* ========================================
+   ตาราง
+   ======================================== */
+table {
+  border-collapse: collapse;  /* รวมเส้นขอบให้เป็นเส้นเดียว ไม่ซ้อนกัน */
+  width: 100%;                /* กว้างเต็มพื้นที่ */
+  max-width: 800px;           /* แต่ไม่เกิน 800px */
+  margin: 0 auto;             /* จัดตารางให้อยู่กึ่งกลางหน้า */
+  background-color: #fff;     /* พื้นตารางสีขาว */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* เงาใต้ตารางให้ดูลอย */
+  border-radius: 8px;         /* มุมโค้งมน */
+  overflow: hidden;           /* ตัดมุมที่เกินออก (ให้มุมโค้งสวย) */
+}
+
+/* ช่องหัวตาราง (th) และช่องข้อมูล (td) */
+th, td {
+  padding: 12px 16px;         /* เว้นระยะภายในช่อง */
+  text-align: left;           /* ชิดซ้าย */
+  border-bottom: 1px solid #e0e0e0; /* เส้นคั่นบางๆ ด้านล่าง */
+}
+
+/* แถวหัวตาราง */
+th {
+  background-color: #3498db;  /* พื้นสีฟ้า */
+  color: #fff;                /* ตัวอักษรสีขาว */
+  font-weight: 600;
+}
+
+/* ========================================
+   ลูกเล่น: แถวสลับสี + ไฮไลต์ตอนเอาเมาส์ชี้
+   ======================================== */
+/* แถวคู่ให้พื้นสีเทาอ่อน (อ่านง่ายขึ้น) */
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+/* ตอนเอาเมาส์ชี้แถวไหน ให้เปลี่ยนสีพื้น */
+tbody tr:hover {
+  background-color: #eaf4fd;
+}
+
+/* ========================================
+   ฟอร์มเพิ่มสินค้า (add-product.html)
+   ======================================== */
+.add-form {
+  max-width: 480px;
+  margin: 0 auto;             /* จัดฟอร์มกึ่งกลางหน้า */
+  background-color: #fff;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;     /* เรียงช่องกรอกจากบนลงล่าง */
+  gap: 16px;
+}
+
+/* ป้ายกำกับ + ช่องกรอก จัดเป็นชั้นบน-ล่าง */
+.add-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.add-form input,
+.add-form select {
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-weight: normal;        /* ตัวอักษรในช่องกรอกไม่ต้องหนา */
+}
+
+.add-form input:focus,
+.add-form select:focus {
+  outline: none;
+  border-color: #3498db;      /* คลิกเข้าไปกรอก ขอบเป็นฟ้า */
+}
+
+/* แถวปุ่มบันทึก + ลิงก์กลับ */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.add-form button {
+  padding: 10px 20px;
+  font-size: 15px;
+  color: #fff;
+  background-color: #27ae60;  /* ปุ่มบันทึกสีเขียว */
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.add-form button:hover {
+  background-color: #219150;
+}
+
+/* ปุ่มรอง (ลิงก์กลับ) สีเทา */
+.btn-secondary {
+  padding: 10px 20px;
+  font-size: 15px;
+  color: #2c3e50;
+  background-color: #ecf0f1;
+  border-radius: 6px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-secondary:hover {
+  background-color: #d6dbdf;
+}
